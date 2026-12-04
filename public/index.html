@@ -1,0 +1,217 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Gooo Runner · Free city runs across Bangladesh</title>
+<meta name="description" content="Gooo Runner is a free running club in Bangladesh. Dawn runs in Dhaka, Chattogram, Sylhet, Cox's Bazar and Rajshahi. Pick a run, claim a bib, run at your pace.">
+<meta name="theme-color" content="#0a0a0a">
+<link rel="preload" href="/fonts/inter-tight-400.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/fonts/inter-tight-700.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/fonts/sometype-mono-500.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" as="image" href="/video/hero-poster.jpg">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%23000'/%3E%3Ccircle cx='21' cy='10' r='3.4' fill='%23fff'/%3E%3Cpath d='M7 15c3-3 7-1 11 1 3 1 6 1 8-1M14 18l-7 7m7-7 5 5h-6' stroke='%23fff' stroke-width='2' fill='none'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="/css/styles.css?v=13">
+<script src="/js/boot.js"></script>
+</head>
+<body id="top">
+
+<main id="main">
+  <!-- HERO · Lama Lama layout, Day One motion photo -->
+  <section class="hero" aria-labelledby="heroH">
+    <div class="hero__bg">
+      <video id="heroV" autoplay muted loop playsinline preload="auto" poster="/video/hero-poster.jpg" aria-hidden="true">
+        <source src="/video/hero-540.mp4" type="video/mp4" media="(max-width: 767px)">
+        <source src="/video/hero-1080.mp4" type="video/mp4">
+      </video>
+    </div>
+    <div class="hero__shade"></div>
+
+    <a class="npanel" href="/runs" id="npanel" aria-label="Next run" data-intro>
+      <span class="npanel__h mono"><span>Next run</span><b data-np-date>--.--</b></span>
+      <span class="npanel__img"><img src="/img/card-run.jpg" alt="" width="900" height="600" data-np-img></span>
+      <span class="npanel__t"><b data-np-title>Loading the calendar</b><span class="mono" data-np-meta>&nbsp;</span></span>
+    </a>
+
+    <div class="hero__in wrap">
+      <div class="grid hero__main">
+        <p class="label tag" data-intro>Running club · Bangladesh</p>
+        <h1 class="hero__h" id="heroH" aria-label="One pace. One community. One day run.">
+          <span class="mask" aria-hidden="true"><span>One pace.</span></span>
+          <span class="mask" aria-hidden="true"><span>One community.</span></span>
+          <span class="mask" aria-hidden="true"><span>One day <em>run.</em></span></span>
+        </h1>
+        <div class="hero__p" data-intro>
+          <p>Free dawn runs in five cities. Pick a date, claim a bib and run with a pace group that matches yours.</p>
+          <div class="btns"><a class="btn" href="/runs" data-btn>See the calendar</a><a class="btn btn--ghost" href="#club" data-btn>How it works</a></div>
+        </div>
+      </div>
+      <div class="bar mono" data-intro>
+        <span class="tag">Free for members</span>
+        <span class="hide-m">Dhaka based</span>
+        <span class="hide-t"><i class="dot" aria-hidden="true"></i><span data-clock>--:--:--</span> BST</span>
+        <span class="hide-t hide-m" data-runs-count>5 cities</span>
+        <a class="hide-m" href="https://www.instagram.com" target="_blank" rel="noopener">Instagram +</a>
+        <button class="end vtog mono" id="vtog" type="button" aria-pressed="false"><i aria-hidden="true"></i><span>Pause video</span></button>
+      </div>
+    </div>
+  </section>
+
+  <!-- INTRO · Lama Lama statement -->
+  <section class="sec wrap" id="club" aria-label="About the club">
+    <div class="grid intro">
+      <p class="label tag">The club</p>
+      <p class="st intro__st" data-words>Gooo Runner started with six people circling Hatirjheel Lake before sunrise. Now we hold free runs in five cities, at every pace, and every run ends with breakfast.</p>
+      <div class="intro__sub" data-reveal>
+        <p>No entry fee, no qualifying time. Make an account, choose a run and turn up forty minutes early. We put you in a group that runs your pace.</p>
+        <a class="btn btn--ghost" href="/about" data-btn>About the club</a>
+      </div>
+      <dl class="intro__facts mono" data-reveal data-delay=".1">
+        <div class="fact"><dt>Pace groups</dt><dd>4:30 /km to walking</dd></div>
+        <div class="fact"><dt>Distances</dt><dd data-dist>4 to 21 km</dd></div>
+        <div class="fact"><dt>Start times</dt><dd data-starts>05:45 to 06:30</dd></div>
+        <div class="fact"><dt>Cost</dt><dd>Free for members</dd></div>
+      </dl>
+    </div>
+  </section>
+
+  <!-- RUNS · Lama Lama work list -->
+  <section class="sec wrap" id="runs" aria-labelledby="runsT" style="padding-top:0">
+    <div class="shead">
+      <p class="label tag">Calendar</p>
+      <h2 class="d2" id="runsT" data-split>Upcoming runs</h2>
+      <div class="shead__side" data-reveal>
+        <p>Every run on the 2026/27 season. Open one for the meeting point, schedule and route notes.</p>
+        <a class="btn" href="/runs" data-btn>Full calendar</a>
+      </div>
+    </div>
+    <div class="rows" id="homeRows"><p class="mono" style="padding:40px 0;color:var(--mute)">Loading runs</p></div>
+  </section>
+
+  <!-- FIELD · Wolverine floating photos -->
+  <section class="field on-paper" aria-labelledby="fieldT" id="field">
+    <div class="field__stage wrap">
+      <div class="field__imgs" id="fieldImgs" aria-hidden="true"></div>
+      <div class="field__t">
+        <h2 class="field__h" id="fieldT"><span>Every pace</span><span>has a</span><span>place</span></h2>
+        <div class="field__p">
+          <p>Front group at 4:30 per kilometre, walkers at the back, and a sweeper who finishes last on purpose. Nobody runs the last kilometre alone.</p>
+          <a class="btn" href="/about" data-btn>Meet the club</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- RUN DAY: pinned photo + morning axis on the left, three stages scroll past on the right -->
+  <section class="sec wrap" id="runday" aria-labelledby="howT">
+    <div class="shead">
+      <p class="label tag">Run day</p>
+      <h2 class="d2" id="howT" data-split>One morning, start to finish</h2>
+      <div class="shead__side" data-reveal><p>Every run follows the same plan, in every city. Times below are for the next run.</p></div>
+    </div>
+    <div class="rday" id="rday">
+      <div class="rday__l">
+        <div class="rday__stick">
+          <div class="rday__media" aria-hidden="true">
+            <img class="is-on" src="/img/c-laces.jpg" alt="" width="900" height="1200" loading="lazy">
+            <img src="/img/c-feet.jpg" alt="" width="1000" height="563" loading="lazy">
+            <img src="/img/c-sunrise.jpg" alt="" width="900" height="600" loading="lazy">
+            <p class="rday__n mono"><b id="rdN">01</b><span>/ 03</span></p>
+          </div>
+          <div class="rday__axis mono" aria-hidden="true">
+            <div class="rday__track"><i id="rdFill"></i></div>
+            <ol class="rday__ticks"><li class="is-on"><span>Before</span></li><li><span data-rd-t="-40">Start line</span></li><li><span data-rd-t="fin">Finish</span></li></ol>
+          </div>
+        </div>
+      </div>
+      <ol class="rday__r">
+        <li class="rday__s is-on" data-i="0">
+          <img class="rday__mi" src="/img/c-laces.jpg" alt="A runner tying their laces" width="900" height="1200" loading="lazy">
+          <p class="rday__when mono"><span class="tag">01</span><span>Days before</span></p>
+          <h3 class="rday__h">Before</h3>
+          <p class="rday__p">Claim a bib online, pick the pace group that matches your easy run and check where the start is.</p>
+          <ul class="rday__list mono"><li>Free account</li><li>One bib per run</li><li>Pace group</li><li>Meeting point</li></ul>
+        </li>
+        <li class="rday__s" data-i="1">
+          <img class="rday__mi" src="/img/c-feet.jpg" alt="Runners' feet on the start line" width="1000" height="563" loading="lazy">
+          <p class="rday__when mono"><span class="tag">02</span><span data-rd-range>40 min to start</span></p>
+          <h3 class="rday__h">Start line</h3>
+          <p class="rday__p">Collect your bib, warm up with the group and line up behind your pacer. Groups leave in waves, fastest first.</p>
+          <ul class="rday__list mono"><li>Bib pickup</li><li>Warm-up</li><li>Line up</li><li>Waves leave</li></ul>
+        </li>
+        <li class="rday__s" data-i="2">
+          <img class="rday__mi" src="/img/c-sunrise.jpg" alt="Runners at sunrise after a run" width="900" height="600" loading="lazy">
+          <p class="rday__when mono"><span class="tag">03</span><span data-rd-fin>At the finish</span></p>
+          <h3 class="rday__h">Finish</h3>
+          <p class="rday__p">A cool-down walk, breakfast at the finish and a group photo. The next date is announced before everyone leaves.</p>
+          <ul class="rday__list mono"><li>Cool-down</li><li>Breakfast</li><li>Group photo</li><li>Next date</li></ul>
+        </li>
+      </ol>
+    </div>
+    <div class="tldr" data-reveal>
+      <p class="mono tag">Short version</p>
+      <p class="tldr__t">Sign up, show up early, run your pace, stay for breakfast.</p>
+      <a class="btn" href="/runs" data-btn>See the calendar</a>
+    </div>
+  </section>
+
+  <!-- KIT · Day One shop block -->
+  <section class="sec wrap on-paper" id="kit" aria-labelledby="kitT">
+    <div class="shead">
+      <p class="label tag">Shop</p>
+      <h2 class="d2" id="kitT" data-split>The kit</h2>
+      <div class="shead__side" data-reveal>
+        <p>Shoes, tees and layers we wear to our own runs. Free shipping on orders over $75.</p>
+        <a class="btn" href="/shop" data-btn>Shop all</a>
+      </div>
+    </div>
+    <div class="kit__g">
+      <div class="kit__feat" id="kitFeat" data-reveal></div>
+      <div class="cat" id="cat" data-reveal data-delay=".1" aria-roledescription="carousel" aria-label="Shop by category">
+        <div class="cat__imgs">
+          <img src="/img/c-feet.jpg" alt="" class="on" width="1000" height="563" loading="lazy">
+          <img src="/img/p-drift-hoodie.jpg" alt="" width="1000" height="1250" loading="lazy">
+          <img src="/img/p-sun-cap.jpg" alt="" width="1000" height="778" loading="lazy">
+        </div>
+        <div class="cat__top mono"><span class="tag">Category</span><span id="catN">01 / 03</span></div>
+        <p class="cat__word" aria-live="polite"><span id="catW">Shoes</span></p>
+        <div class="cat__bot">
+          <a class="btn btn--light" id="catBtn" href="/shop?cat=Shoes" data-btn>Shop shoes</a>
+          <div class="cat__nav"><button class="box" id="catPrev" aria-label="Previous category"></button><button class="box" id="catNext" aria-label="Next category"></button></div>
+        </div>
+      </div>
+      <div class="kit__row" id="kitRow"></div>
+    </div>
+  </section>
+
+  <!-- SNAPSHOT · Wolverine market snapshot -->
+  <section class="wrap on-paper" aria-labelledby="snapT" style="padding-bottom:var(--sec)">
+    <div class="snap__g">
+      <div class="snap__l">
+        <h2 class="h3" id="snapT">Next run</h2>
+        <p class="small">Bibs are free and limited to the capacity of each route.</p>
+      </div>
+      <div class="snap__r" id="snap">
+        <div class="snap__top mono"><span data-s-place>--</span><span data-s-date>--</span></div>
+        <div class="snap__big"><b data-s-days>--</b><span class="mono">Days to go</span></div>
+        <dl class="snap__stats mono">
+          <div><dt>Start</dt><dd data-s-time>--</dd></div>
+          <div><dt>Distance</dt><dd data-s-dist>--</dd></div>
+          <div><dt>Pace</dt><dd data-s-pace>--</dd></div>
+          <div><dt>Bibs left</dt><dd data-s-left>--</dd></div>
+          <a class="btn btn--red" href="/runs" data-s-link data-btn>Claim a bib</a>
+        </dl>
+      </div>
+    </div>
+  </section>
+</main>
+
+<script src="/vendor/gsap.min.js"></script>
+<script src="/vendor/ScrollTrigger.min.js"></script>
+<script src="/vendor/SplitText.min.js"></script>
+<script src="/vendor/lenis.min.js"></script>
+<script src="/js/common.js?v=13"></script>
+<script src="/js/components.js?v=13"></script>
+<script src="/js/home.js?v=13"></script>
+</body>
+</html>

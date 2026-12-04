@@ -1,0 +1,8 @@
+{
+  "name": "gooo-runner",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Gooo Runner — running community, race calendar and shop. Zero-dependency Node + SQLite.",
+  "scripts": { "start": "node server/server.js", "dev": "node --watch server/server.js" },
+  "engines": { "node": ">=22.13" }
+}

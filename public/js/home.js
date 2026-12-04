@@ -1,0 +1,146 @@
+/* Home page */
+(async () => {
+  const { $, $$, esc, money, reduce, icons: I } = GR;
+  await GR.ready;
+  const hasG = !!(window.gsap && window.ScrollTrigger) && !reduce;
+  const [runs, products] = await Promise.all([GR.runs, GR.products()]);
+
+  /* ---------- hero: video + intro ---------- */
+  const v = $('#heroV'), vt = $('#vtog');
+  const setPaused = (p) => { vt.classList.toggle('paused', p); vt.setAttribute('aria-pressed', p); $('span', vt).textContent = p ? 'Play video' : 'Pause video'; };
+  if (v) {
+    if (reduce) { v.pause(); v.removeAttribute('autoplay'); setPaused(true); }
+    v.play && v.play().catch(() => setPaused(true));
+    vt.addEventListener('click', () => { if (v.paused) { v.play(); setPaused(false); } else { v.pause(); setPaused(true); } });
+    // stop decoding when the hero is off screen
+    new IntersectionObserver(([e]) => { if (vt.classList.contains('paused')) return; e.isIntersecting ? v.play().catch(() => {}) : v.pause(); }).observe(v);
+  }
+  const lines = $$('.hero__h .mask>span');
+  if (hasG) {
+    lines.forEach((l) => (l.style.translate = 'none')); gsap.set(lines, { y: 0, yPercent: 110 });
+    GR.intro.then(() => gsap.timeline({ defaults: { ease: 'power4.out' } })
+      .fromTo('.hero__bg', { scale: 1.12 }, { scale: 1, duration: 2.4, ease: 'expo.out' }, 0)
+      .to(lines, { yPercent: 0, duration: 1.3, stagger: 0.1 }, 0.1));
+    gsap.to('.hero__bg', { yPercent: 12, ease: 'none', scrollTrigger: { trigger: '.hero', start: 'top top', end: 'bottom top', scrub: true } });
+    gsap.fromTo('.hero__in', { opacity: 1 }, { opacity: 0, y: -40, ease: 'none', immediateRender: false, scrollTrigger: { trigger: '.hero', start: '30% top', end: '75% top', scrub: true } });
+  } else lines.forEach((l) => (l.style.translate = 'none'));
+
+  /* ---------- next run panel + snapshot ---------- */
+  const next = runs[0];
+  if (next) {
+    $('[data-np-date]').textContent = GR.dotDate(next.startsAt);
+    $('[data-np-title]').textContent = GR.runName(next);
+    $('[data-np-meta]').textContent = `${next.city} · ${next.distanceKm} km · ${GR.fmtTime(next.startsAt)}`;
+    $('[data-np-img]').src = next.image;
+    $('#npanel').href = GR.runHref(next);
+
+    $('[data-s-place]').textContent = `${next.city} · ${next.startPlace}`;
+    $('[data-s-date]').textContent = GR.fmtDate(next.startsAt, { weekday: 'long', day: 'numeric', month: 'long' });
+    $('[data-s-time]').textContent = GR.fmtTime(next.startsAt);
+    $('[data-s-dist]').textContent = `${next.distanceKm} km`;
+    $('[data-s-pace]').textContent = next.pace;
+    $('[data-s-left]').textContent = `${next.spotsLeft} of ${next.capacity}`;
+    $('[data-s-link]').href = GR.runHref(next);
+    const daysEl = $('[data-s-days]'), days = GR.daysTo(next.startsAt);
+    daysEl.textContent = String(days).padStart(2, '0');
+    if (hasG) {
+      const o = { v: 0 };
+      gsap.to(o, { v: days, duration: 1.6, ease: 'power3.out', scrollTrigger: { trigger: daysEl, start: 'top 90%', once: true }, onUpdate: () => (daysEl.textContent = String(Math.round(o.v)).padStart(2, '0')) });
+    }
+  }
+
+  /* ---------- facts derived from the calendar ---------- */
+  if (runs.length) {
+    const km = runs.map((r) => r.distanceKm), t = runs.map((r) => GR.fmtTime(r.startsAt)).sort();
+    $('[data-dist]').textContent = `${Math.min(...km)} to ${Math.max(...km)} km`;
+    $('[data-starts]').textContent = `${t[0]} to ${t[t.length - 1]}`;
+    $('[data-runs-count]').textContent = `${new Set(runs.map((r) => r.city)).size} cities · ${runs.length} runs`;
+  }
+
+  /* ---------- run rows ---------- */
+  const rows = $('#homeRows');
+  rows.innerHTML = runs.length ? runs.map((r, i) => GR.rrow(r, i)).join('') : '<p class="mono" style="padding:40px 0;color:var(--mute)">The calendar could not load. Try again in a moment.</p>';
+  GR.revealCards($$('.rrow', rows));
+
+  /* ---------- floating field (Wolverine) ---------- */
+  const field = $('#field'), imgsBox = $('#fieldImgs');
+  const SRC = ['c-feet', 'p-pace-racer', 'c-road', 'p-drift-hoodie', 'c-sunrise', 'p-trail-olive', 'c-stairs', 'card-run', 'p-sun-cap', 'c-legs', 'p-tempo-grey', 'c-silhouette', 'p-heat-tee', 'c-track-top', 'c-laces', 'p-night-shadow'];
+  // [left %, top %, width vw, depth]
+  const POS = [[4, 8, 9, 1.2], [70, 4, 7, .8], [44, 14, 6, 1.5], [86, 22, 8, 1], [20, 30, 7, .9], [58, 36, 10, 1.3], [2, 50, 6, .7], [80, 56, 6.5, 1.4],
+    [34, 60, 8, 1], [64, 70, 7, .8], [10, 78, 10, 1.2], [90, 82, 7, 1], [48, 90, 6, 1.4], [24, 98, 8, .9], [72, 104, 9, 1.1], [2, 110, 7, 1.3]];
+  imgsBox.innerHTML = SRC.map((s, i) => {
+    const [l, t, w] = POS[i];
+    const ratio = s.startsWith('p-') ? 1.25 : (i % 3 === 0 ? .72 : 1.18);
+    return `<figure class="field__img" style="left:${l}%;top:${t}%;width:max(${Math.round(w * 9)}px,${w}vw);aspect-ratio:1/${ratio}"><img src="/img/${s}.jpg" alt="" loading="lazy"></figure>`;
+  }).join('');
+  if (hasG) {
+    $$('.field__img', imgsBox).forEach((el, i) => {
+      const d = POS[i][3];
+      gsap.fromTo(el, { y: () => innerHeight * 0.55 * d }, { y: () => -innerHeight * 0.95 * d, ease: 'none', scrollTrigger: { trigger: field, start: 'top bottom', end: 'bottom top', scrub: true, invalidateOnRefresh: true } });
+      gsap.from(el, { opacity: 0, scale: 0.85, duration: 1.2, ease: 'power3.out', scrollTrigger: { trigger: el, start: 'top 98%', once: true } });
+    });
+    gsap.from('.field__h span', { yPercent: 40, opacity: 0, duration: 1.2, stagger: 0.1, ease: 'power3.out', scrollTrigger: { trigger: field, start: 'top 55%', once: true } });
+    gsap.from('.field__p', { y: 24, opacity: 0, duration: 1, ease: 'power3.out', scrollTrigger: { trigger: field, start: 'top 40%', once: true } });
+  }
+
+  /* ---------- run day: the stage nearest the middle of the screen drives photo, counter and axis ---------- */
+  {
+    const stages = $$('.rday__s'), imgs = $$('.rday__media img'), ticks = $$('.rday__ticks li'), fill = $('#rdFill'), num = $('#rdN');
+    let cur = 0;
+    const set = (i) => {
+      if (i === cur) return; cur = i;
+      stages.forEach((s, k) => s.classList.toggle('is-on', k === i));
+      imgs.forEach((m, k) => m.classList.toggle('is-on', k === i));
+      ticks.forEach((t, k) => t.classList.toggle('is-on', k <= i));
+      num.textContent = String(i + 1).padStart(2, '0');
+    };
+    if (hasG) {
+      stages.forEach((s, i) => ScrollTrigger.create({ trigger: s, start: 'top 55%', end: 'bottom 55%', onToggle: (st) => st.isActive && set(i) }));
+      ScrollTrigger.create({ trigger: '.rday__r', start: 'top 55%', end: 'bottom 55%', scrub: 0.5,
+        onUpdate: (st) => (fill.style.transform = `scaleX(${st.progress.toFixed(4)})`) });
+    } else { fill.style.transform = 'scaleX(1)'; }
+    /* real times from the next run */
+    GR.runs.then((runs) => {
+      const n = runs[0]; if (!n) return;
+      const s = new Date(n.startsAt), t = (m) => new Date(s.getTime() + m * 6e4).toLocaleTimeString('en-GB', { hour: '2-digit', minute: '2-digit', timeZone: GR.TZ });
+      const fin = Math.round(n.distanceKm * 7) ;
+      $$('[data-rd-range]').forEach((e) => (e.textContent = `${t(-40)} – ${t(0)}`));
+      $$('[data-rd-fin]').forEach((e) => (e.textContent = `From ${t(fin)}`));
+      const a = $('[data-rd-t="-40"]'); if (a) a.textContent = `Start ${t(0)}`;
+      const f = $('[data-rd-t="fin"]'); if (f) f.textContent = `Finish ${t(fin)}`;
+    });
+  }
+
+  /* ---------- kit ---------- */
+  if (products.length) {
+    const feat = products[0];
+    $('#kitFeat').innerHTML = GR.pcard(feat, true);
+    const row = products.filter((p) => p.id !== feat.id).slice(0, 4);
+    $('#kitRow').innerHTML = row.map((p) => GR.pcard(p)).join('');
+    GR.bindQuick($('#kitFeat'), products); GR.bindQuick($('#kitRow'), products);
+    GR.revealCards($$('#kitRow .pcard'));
+  }
+  // category carousel
+  const CATS = [['Shoes', 'Shop shoes'], ['Apparel', 'Shop apparel'], ['Accessories', 'Shop accessories']];
+  const catImgs = $$('.cat__imgs img'), word = $('#catW'), cb = $('#catBtn');
+  $('#catPrev').innerHTML = I.left; $('#catNext').innerHTML = I.right;
+  let ci = 0, busy = false;
+  const setCat = (n) => {
+    if (busy) return; busy = true;
+    ci = (n + CATS.length) % CATS.length;
+    catImgs.forEach((im, k) => im.classList.toggle('on', k === ci));
+    $('#catN').textContent = `0${ci + 1} / 0${CATS.length}`;
+    cb.href = `/shop?cat=${CATS[ci][0]}`; cb.innerHTML = GR.btnInner(CATS[ci][1]);
+    if (hasG) {
+      gsap.timeline({ onComplete: () => (busy = false) })
+        .to(word, { yPercent: -105, duration: 0.45, ease: 'power3.in' })
+        .add(() => { word.textContent = CATS[ci][0]; })
+        .fromTo(word, { yPercent: 105 }, { yPercent: 0, duration: 0.7, ease: 'power4.out' });
+    } else { word.textContent = CATS[ci][0]; busy = false; }
+  };
+  $('#catPrev').addEventListener('click', () => setCat(ci - 1));
+  $('#catNext').addEventListener('click', () => setCat(ci + 1));
+  $('#cat').addEventListener('keydown', (e) => { if (e.key === 'ArrowRight') setCat(ci + 1); if (e.key === 'ArrowLeft') setCat(ci - 1); });
+
+  if (window.ScrollTrigger) { ScrollTrigger.refresh(); addEventListener('load', () => ScrollTrigger.refresh()); }
+})();

@@ -1,0 +1,84 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Run · Gooo Runner</title>
+<meta name="description" content="Run details: meeting point, start time, distance, pace and schedule.">
+<meta name="theme-color" content="#0a0a0a">
+<link rel="preload" href="/fonts/inter-tight-400.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/fonts/inter-tight-700.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/fonts/sometype-mono-500.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%23000'/%3E%3Ccircle cx='21' cy='10' r='3.4' fill='%23fff'/%3E%3Cpath d='M7 15c3-3 7-1 11 1 3 1 6 1 8-1M14 18l-7 7m7-7 5 5h-6' stroke='%23fff' stroke-width='2' fill='none'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="/css/styles.css?v=13">
+<script src="/js/boot.js"></script>
+</head>
+<body id="top">
+<main id="main">
+  <section class="rh" aria-labelledby="rT">
+    <div class="rh__bg"><img src="/img/card-run.jpg" alt="" id="rImg" width="1400" height="933"></div>
+    <div class="rh__in wrap">
+      <div class="grid rh__g">
+        <p class="label tag" id="rKick" data-intro>Run</p>
+        <h1 class="rh__h" id="rT"><span class="mask"><span id="rCity">--</span></span></h1>
+        <p class="rh__sub" id="rSub" data-intro>--</p>
+      </div>
+      <dl class="bar mono rh__bar" id="rBar" data-intro></dl>
+    </div>
+  </section>
+
+  <section class="sec wrap" aria-label="Run details">
+    <div class="rd">
+      <div class="rd__main">
+        <section class="rd__blk" aria-labelledby="ovT">
+          <h2 class="label tag" id="ovT">Overview</h2>
+          <div><p class="st" id="rBlurb" data-reveal>--</p>
+          <p class="rd__p" data-reveal>Every pace has a group, from 4:30 per kilometre to walking. A sweeper runs at the back of each group, so nobody does the last kilometre alone. Breakfast is at the finish.</p></div>
+        </section>
+        <figure class="rd__fig" data-reveal><div class="rd__im"><img id="rFig" src="/img/c-road.jpg" alt="" loading="lazy" width="1400" height="933" data-speed="8"></div><figcaption class="mono" id="rFigCap">--</figcaption></figure>
+        <section class="rd__blk" aria-labelledby="schT">
+          <h2 class="label tag" id="schT">Schedule</h2>
+          <ol class="tl" id="rSched"></ol>
+        </section>
+        <section class="rd__blk" aria-labelledby="bringT">
+          <h2 class="label tag" id="bringT">Bring</h2>
+          <ul class="dots" data-reveal><li>Water, or use the station at the finish</li><li>A light layer for the walk to the start</li><li>Your phone or bib number for pickup</li><li>Shoes you have already run in</li></ul>
+        </section>
+        <section class="rd__blk" aria-labelledby="faqT">
+          <h2 class="label tag" id="faqT">Questions</h2>
+          <div class="faq" id="faq"></div>
+        </section>
+      </div>
+      <aside class="rd__side" aria-label="Registration">
+        <div class="nr__panel rd__panel">
+          <div class="nr__sec nr__head mono"><span class="tag">Registration</span><span><i class="dot" aria-hidden="true"></i>Open</span></div>
+          <div class="nr__sec cdn cdn--sm mono" id="cd" role="timer" aria-live="off" aria-label="Time until the start"></div>
+          <div class="nr__sec cap mono"><div class="cap__row"><span>Bibs claimed</span><span><b id="capN">--</b> / <span id="capT">--</span></span></div><div class="cap__bar"><i id="capBar"></i></div></div>
+          <dl class="nr__sec nr__dl mono" id="rDl"></dl>
+          <div class="nr__sec rd__acts" id="rActs"></div>
+        </div>
+      </aside>
+    </div>
+  </section>
+
+  <section class="sec wrap on-paper" aria-labelledby="gearT">
+    <div class="shead"><p class="label tag">Shop</p><h2 class="d2" id="gearT" data-split>Gear for race day</h2>
+      <div class="shead__side" data-reveal><p>What the crew wears on the start line.</p><a class="btn" href="/shop" data-btn>Shop all</a></div></div>
+    <div class="pgrid" id="rGear"></div>
+  </section>
+
+  <section class="sec wrap" aria-labelledby="moreT">
+    <div class="shead"><p class="label tag">Calendar</p><h2 class="d2" id="moreT" data-split>Other runs</h2>
+      <div class="shead__side" data-reveal><a class="btn btn--ghost" href="/runs" data-btn>Full calendar</a></div></div>
+    <div class="rows" id="rMore"></div>
+  </section>
+</main>
+<script src="/vendor/gsap.min.js"></script>
+<script src="/vendor/ScrollTrigger.min.js"></script>
+<script src="/vendor/SplitText.min.js"></script>
+<script src="/vendor/lenis.min.js"></script>
+<script src="/js/common.js?v=13"></script>
+<script src="/js/components.js?v=13"></script>
+<script src="/js/run.js?v=13"></script>
+</body>
+</html>
