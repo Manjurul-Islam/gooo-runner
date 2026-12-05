@@ -71,7 +71,7 @@
   imgsBox.innerHTML = SRC.map((s, i) => {
     const [l, t, w] = POS[i];
     const ratio = s.startsWith('p-') ? 1.25 : (i % 3 === 0 ? .72 : 1.18);
-    return `<figure class="field__img" style="left:${l}%;top:${t}%;width:max(${Math.round(w * 9)}px,${w}vw);aspect-ratio:1/${ratio}"><img src="/img/${s}.jpg" alt="" loading="lazy"></figure>`;
+    return `<figure class="field__img" style="left:${l}%;top:${t}%;width:calc(var(--fw) * ${w});aspect-ratio:1/${ratio}"><img src="/img/${s}.jpg" alt="" loading="lazy"></figure>`;
   }).join('');
   if (hasG) {
     $$('.field__img', imgsBox).forEach((el, i) => {
