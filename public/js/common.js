@@ -382,7 +382,7 @@
     const el = document.createElement('div');
     el.className = 'ld'; el.setAttribute('aria-hidden', 'true');
     const WORDS = ['Dhaka', 'Chattogram', 'Sylhet', "Cox's Bazar", 'Rajshahi'];
-    el.innerHTML = `<div class="ld__top mono"><span class="ld__brand"><b>Gooo Runner</b></span><span>Running club · Bangladesh</span></div>
+    el.innerHTML = `<div class="ld__top mono"><span></span><span>Running club · Bangladesh</span></div>
       <div class="ld__num"><span class="ld__mask"><span class="ld__v is-on">0</span></span><sup>%</sup></div>
       <div><div class="ld__line"><i></i></div><div class="ld__bot mono"><span>Loading</span><span class="ld__words">${WORDS.map((w, i) => `<span class="${i ? '' : 'on'}">${w}</span>`).join('')}</span></div></div>`;
     document.body.appendChild(el);
