@@ -325,13 +325,20 @@
       if (window.gsap) { lenis.on('scroll', () => window.ScrollTrigger && ScrollTrigger.update()); gsap.ticker.add((t) => lenis.raf(t * 1000)); gsap.ticker.lagSmoothing(0); }
       else { const raf = (t) => { lenis.raf(t); requestAnimationFrame(raf); }; requestAnimationFrame(raf); }
     }
-    let last = 0;
+    /* hysteresis so small direction changes from smooth scrolling never flip the header back and forth */
+    let last = scrollY, travel = 0, scrolled = null, hidden = false;
     const solid = document.body.dataset.hdr === 'solid';
     const onScroll = (y) => {
-      hdr.classList.toggle('is-scrolled', solid || y > 40);
-      if (y > last + 2 && y > 420 && !openLayer) hdr.classList.add('is-hidden');
-      else if (y < last - 2 || y < 420) hdr.classList.remove('is-hidden');
-      last = y;
+      const s2 = solid || (scrolled ? y > 16 : y > 64);
+      if (s2 !== scrolled) { scrolled = s2; hdr.classList.toggle('is-scrolled', s2); }
+      const d = y - last; last = y;
+      if (Math.abs(d) < 0.5) return;
+      travel = (Math.sign(d) === Math.sign(travel)) ? travel + d : d;   // distance moved in the current direction
+      let h = hidden;
+      if (y < 420 || openLayer) h = false;
+      else if (travel > 80) h = true;
+      else if (travel < -48) h = false;
+      if (h !== hidden) { hidden = h; hdr.classList.toggle('is-hidden', h); }
     };
     onScroll(scrollY);
     if (GR.lenis) GR.lenis.on('scroll', ({ scroll: y }) => onScroll(y)); else addEventListener('scroll', () => onScroll(scrollY), { passive: true });

@@ -96,7 +96,9 @@
     };
     if (hasG) {
       stages.forEach((s, i) => ScrollTrigger.create({ trigger: s, start: 'top 55%', end: 'bottom 55%', onToggle: (st) => st.isActive && set(i) }));
-      ScrollTrigger.create({ trigger: '.rday__r', start: 'top 55%', end: 'bottom 55%', scrub: 0.5,
+      const stick = $('.rday__stick');
+      ScrollTrigger.create({ trigger: '.rday__r', start: 'top 55%', invalidateOnRefresh: true, scrub: 0.5,
+        end: () => `bottom ${parseFloat(getComputedStyle(stick).top) + stick.offsetHeight}px`,   // full exactly when the sticky column lands on the last line
         onUpdate: (st) => (fill.style.transform = `scaleX(${st.progress.toFixed(4)})`) });
     } else { fill.style.transform = 'scaleX(1)'; }
     /* real times from the next run */
@@ -125,22 +127,39 @@
   const catImgs = $$('.cat__imgs img'), word = $('#catW'), cb = $('#catBtn');
   $('#catPrev').innerHTML = I.left; $('#catNext').innerHTML = I.right;
   let ci = 0, busy = false;
-  const setCat = (n) => {
+  const chars = (t) => [...t].map((c) => `<i class="ch">${c === ' ' ? '&nbsp;' : c}</i>`).join('');
+  if (hasG) {
+    $('#cat').classList.add('cat--g');
+    word.innerHTML = chars(word.textContent);
+    catImgs.forEach((im, k) => gsap.set(im, { autoAlpha: k === 0 ? 1 : 0, zIndex: k === 0 ? 1 : 0 }));
+  }
+  /* direction-aware change: the new photo wipes in from the side of the arrow pressed while the old one
+     drifts the other way; letters leave and arrive in the same direction, staggered */
+  const setCat = (n, dir = n > ci ? 1 : -1) => {
     if (busy) return; busy = true;
-    ci = (n + CATS.length) % CATS.length;
-    catImgs.forEach((im, k) => im.classList.toggle('on', k === ci));
+    const prev = ci; ci = (n + CATS.length) % CATS.length;
     $('#catN').textContent = `0${ci + 1} / 0${CATS.length}`;
     cb.href = `/shop?cat=${CATS[ci][0]}`; cb.innerHTML = GR.btnInner(CATS[ci][1]);
-    if (hasG) {
-      gsap.timeline({ onComplete: () => (busy = false) })
-        .to(word, { yPercent: -105, duration: 0.45, ease: 'power3.in' })
-        .add(() => { word.textContent = CATS[ci][0]; })
-        .fromTo(word, { yPercent: 105 }, { yPercent: 0, duration: 0.7, ease: 'power4.out' });
-    } else { word.textContent = CATS[ci][0]; busy = false; }
+    if (!hasG) { catImgs.forEach((im, k) => im.classList.toggle('on', k === ci)); word.textContent = CATS[ci][0]; busy = false; return; }
+    const oldI = catImgs[prev], newI = catImgs[ci];
+    const from = dir > 0 ? 'inset(0% 0% 0% 100%)' : 'inset(0% 100% 0% 0%)';
+    gsap.set(newI, { zIndex: 2, autoAlpha: 1, clipPath: from, xPercent: 14 * dir, scale: 1.12 });
+    gsap.set(oldI, { zIndex: 1 });
+    const tl = gsap.timeline({ defaults: { ease: 'expo.inOut' }, onComplete: () => {
+      gsap.set(oldI, { autoAlpha: 0, zIndex: 0, xPercent: 0 }); gsap.set(newI, { zIndex: 1, clearProps: 'clipPath' }); busy = false;
+    } });
+    tl.to(newI, { clipPath: 'inset(0% 0% 0% 0%)', xPercent: 0, duration: 1.2 }, 0)
+      .to(newI, { scale: 1, duration: 1.6, ease: 'expo.out' }, 0.2)
+      .to(oldI, { xPercent: -10 * dir, duration: 1.2 }, 0)
+      .to($$('.ch', word), { yPercent: -110 * dir, duration: 0.5, ease: 'power3.in', stagger: dir < 0 ? { each: 0.025, from: 'end' } : 0.025 }, 0)
+      .add(() => {
+        word.innerHTML = chars(CATS[ci][0]);
+        gsap.fromTo($$('.ch', word), { yPercent: 110 * dir }, { yPercent: 0, duration: 0.8, ease: 'power4.out', stagger: dir < 0 ? { each: 0.03, from: 'end' } : 0.03 });
+      }, 0.6);
   };
-  $('#catPrev').addEventListener('click', () => setCat(ci - 1));
-  $('#catNext').addEventListener('click', () => setCat(ci + 1));
-  $('#cat').addEventListener('keydown', (e) => { if (e.key === 'ArrowRight') setCat(ci + 1); if (e.key === 'ArrowLeft') setCat(ci - 1); });
+  $('#catPrev').addEventListener('click', () => setCat(ci - 1, -1));
+  $('#catNext').addEventListener('click', () => setCat(ci + 1, 1));
+  $('#cat').addEventListener('keydown', (e) => { if (e.key === 'ArrowRight') setCat(ci + 1, 1); if (e.key === 'ArrowLeft') setCat(ci - 1, -1); });
 
   if (window.ScrollTrigger) { ScrollTrigger.refresh(); addEventListener('load', () => ScrollTrigger.refresh()); }
 })();
