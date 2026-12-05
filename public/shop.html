@@ -32,7 +32,7 @@
 <link rel="preload" href="/fonts/inter-tight-400.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="/fonts/inter-tight-700.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="/fonts/sometype-mono-500.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="/css/styles.css?v=38">
+<link rel="stylesheet" href="/css/styles.css?v=40">
 <script>/* Runs in <head> before first paint.
    - marks JS pages, decides whether the session loader runs, prepares the arrival fade
    - safety nets: nothing stays hidden or locked if a later script fails */
@@ -51,7 +51,7 @@
   if (ss && ss.getItem('gr_nav')) { ss.removeItem('gr_nav'); if (!reduce) d.classList.add('arriving'); }
   /* the session loader covers the page: skip the cross-page fade so the previous page never ghosts through it */
   window.addEventListener('pagereveal', function (e) { if (e.viewTransition && d.classList.contains('is-loading')) { var vt = e.viewTransition; vt.ready.catch(function () {}); vt.finished.catch(function () {}); vt.skipTransition(); } });
-  setTimeout(function () { d.classList.remove('is-loading', 'arriving'); d.classList.add('intro-done'); }, 6000);
+  setTimeout(function () { d.classList.remove('is-loading', 'arriving'); d.classList.add('intro-done'); }, 8000);
 })();</script>
 </head>
 <body id="top">
@@ -78,8 +78,8 @@
 <script src="/vendor/ScrollTrigger.min.js?v=1"></script>
 <script src="/vendor/SplitText.min.js?v=1"></script>
 <script src="/vendor/lenis.min.js?v=1"></script>
-<script src="/js/common.js?v=38"></script>
-<script src="/js/components.js?v=38"></script>
-<script src="/js/shop.js?v=38"></script>
+<script src="/js/common.js?v=40"></script>
+<script src="/js/components.js?v=40"></script>
+<script src="/js/shop.js?v=40"></script>
 </body>
 </html>

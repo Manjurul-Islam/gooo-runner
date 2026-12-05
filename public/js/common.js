@@ -383,7 +383,7 @@
     el.className = 'ld'; el.setAttribute('aria-hidden', 'true');
     const WORDS = ['Dhaka', 'Chattogram', 'Sylhet', "Cox's Bazar", 'Rajshahi'];
     el.innerHTML = `<div class="ld__top mono"><span></span><span>Running club · Bangladesh</span></div>
-      <div class="ld__num"><span class="ld__dg ld__dg--h"><i>${[0, 1].map((n) => `<em>${n}</em>`).join('')}</i></span><span class="ld__dg ld__dg--t"><i>${[...Array(10).keys(), 0].map((n) => `<em>${n}</em>`).join('')}</i></span><span class="ld__dg"><i>${[...Array(10).keys(), 0].map((n) => `<em>${n}</em>`).join('')}</i></span><sup>%</sup></div>
+      <div class="ld__num"><span class="ld__dg ld__dg--h is-off"><i>${[0, 1].map((n) => `<em>${n}</em>`).join('')}</i></span><span class="ld__dg ld__dg--t is-off"><i>${[...Array(10).keys(), 0].map((n) => `<em>${n}</em>`).join('')}</i></span><span class="ld__dg"><i>${[...Array(10).keys(), 0].map((n) => `<em>${n}</em>`).join('')}</i></span><sup>%</sup></div>
       <div><div class="ld__line"><i></i></div><div class="ld__bot mono"><span>Loading</span><span class="ld__words">${WORDS.map((w, i) => `<span class="${i ? '' : 'on'}">${w}</span>`).join('')}</span></div></div>`;
     document.body.appendChild(el);
     root.classList.add('ld-ready');
@@ -399,22 +399,22 @@
     });
     let ready = false;
     Promise.race([Promise.all([document.fonts.ready, mediaReady]), new Promise((res) => setTimeout(res, 3600))]).then(() => (ready = true));
-    const MIN = 2200, t0 = performance.now(); let p = 0, done = false, shown = -1;
+    const MIN = 3400, t0 = performance.now(); let p = 0, done = false, shown = -1;
     /* rolling digits: each column is a strip of numbers moved by transform; leading zeros fold away */
     let lastT = 0;
     const show = (v, force) => {
       const now = performance.now();
-      if (!force && (v === shown || now - lastT < 120)) return;
+      if (!force && (v === shown || now - lastT < 180)) return;
       shown = v; lastT = now;
       const d = v === 100 ? [1, 10, 10] : [0, Math.floor(v / 10), v % 10];   // 100 uses the extra 0 at the end of each strip, so it rolls forward
       digs.forEach((c, i) => {
-        c.firstElementChild.style.transform = `translateY(${-d[i] * 1.16}em)`;
+        c.firstElementChild.style.transform = `translateY(${-d[i]}em)`;
         c.classList.toggle('is-off', (i === 0 && v < 100) || (i === 1 && v < 10));
       });
     };
     const frame = (t) => {
-      const e = t - t0, cap = ready ? 1 : Math.min(0.86, e / 3600);
-      p += (Math.min(cap, e / MIN) - p) * 0.055;   // eased follow, never a jump
+      const e = t - t0, cap = ready ? 1 : Math.min(0.86, e / 4400);
+      p += (Math.min(cap, e / MIN) - p) * 0.04;   // eased follow, never a jump
       if (ready && e >= MIN && p > 0.985) p = 1;
       fill.style.transform = `scaleX(${p})`; show(Math.round(p * 100), p === 1);
       if (p < 1) requestAnimationFrame(frame); else setTimeout(finish, 150);
@@ -429,7 +429,7 @@
     };
     GR.lenis && GR.lenis.stop();
     requestAnimationFrame(frame);
-    setTimeout(() => { p = 1; show(100, true); finish(); }, 6500);
+    setTimeout(() => { p = 1; show(100, true); finish(); }, 7500);
   }
 
   /* ---------- per-item SEO for pages filled by script (run, product) ---------- */

@@ -242,7 +242,7 @@ route('GET', '/api/account', (ctx) => {
 const SEC = {
   'X-Content-Type-Options': 'nosniff', 'Referrer-Policy': 'strict-origin-when-cross-origin', 'X-Frame-Options': 'DENY',
   'Permissions-Policy': 'camera=(), microphone=(), geolocation=()',
-  'Content-Security-Policy': "default-src 'self'; img-src 'self' data:; media-src 'self'; style-src 'self' 'unsafe-inline'; font-src 'self'; script-src 'self' 'sha256-QBlC86C1F5N7HvDMAQVwrzPyffjbc/SsU6gp24WMvw0='; connect-src 'self'; frame-ancestors 'none'; base-uri 'self'; form-action 'self'",
+  'Content-Security-Policy': "default-src 'self'; img-src 'self' data:; media-src 'self'; style-src 'self' 'unsafe-inline'; font-src 'self'; script-src 'self' 'sha256-yx/3KDQxtte9pcPuo4pcavCq2Q9bcD5sU2Xi5jFV+ZM='; connect-src 'self'; frame-ancestors 'none'; base-uri 'self'; form-action 'self'",
 };
 const PAGES = { '/': 'index.html', '/shop': 'shop.html', '/product': 'product.html', '/checkout': 'checkout.html', '/account': 'account.html', '/runs': 'runs.html', '/run': 'run.html', '/about': 'about.html' };
 

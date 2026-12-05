@@ -16,5 +16,5 @@
   if (ss && ss.getItem('gr_nav')) { ss.removeItem('gr_nav'); if (!reduce) d.classList.add('arriving'); }
   /* the session loader covers the page: skip the cross-page fade so the previous page never ghosts through it */
   window.addEventListener('pagereveal', function (e) { if (e.viewTransition && d.classList.contains('is-loading')) { var vt = e.viewTransition; vt.ready.catch(function () {}); vt.finished.catch(function () {}); vt.skipTransition(); } });
-  setTimeout(function () { d.classList.remove('is-loading', 'arriving'); d.classList.add('intro-done'); }, 6000);
+  setTimeout(function () { d.classList.remove('is-loading', 'arriving'); d.classList.add('intro-done'); }, 8000);
 })();
