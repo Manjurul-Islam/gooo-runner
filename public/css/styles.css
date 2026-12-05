@@ -314,16 +314,28 @@ main,.ftr{transition:opacity .6s var(--e-out),transform .7s var(--e-out)}
 html.is-loading{overflow:hidden}
 html.is-loading::after{content:"";position:fixed;inset:0;z-index:300;background:var(--ink)}
 html.is-loading.ld-ready::after{display:none}
-.ld{position:fixed;inset:0;z-index:301;background:var(--ink);color:var(--tx-l);display:grid;place-items:center;transition:opacity 1s cubic-bezier(.4,0,.2,1) .3s,visibility 0s linear 1.3s}
-.ld.out{opacity:0;visibility:hidden}
-.ld__c{display:grid;justify-items:center;gap:24px;transition:transform .9s var(--e-out),opacity .5s cubic-bezier(.4,0,.2,1)}
-.ld.out .ld__c{transform:translateY(-12px);opacity:0}
-.ld__mark{width:40px;height:40px;color:var(--tx-l);}
-@keyframes ldBreath{0%,100%{opacity:1}50%{opacity:.45}}
-.ld__line{position:relative;width:240px;height:1px;background:rgba(249,244,235,.16);overflow:hidden}
+/* modern loader: frame of mono labels, a large rolling counter bottom-left, full-width hairline;
+   exits as one panel wiping upward (clip-path) while the page settles underneath */
+.ld{position:fixed;inset:0;z-index:301;background:var(--ink);color:var(--tx-l);display:grid;grid-template-rows:auto 1fr auto;padding:calc(var(--mx) * .75) var(--mx) var(--mx);clip-path:inset(0 0 0 0);transition:clip-path 1.1s cubic-bezier(.76,0,.24,1),visibility 0s linear 1.1s}
+.ld.out{clip-path:inset(0 0 100% 0);visibility:hidden}
+.ld__top,.ld__bot{display:flex;justify-content:space-between;align-items:center;color:rgba(249,244,235,.55)}
+.ld__top .ld__brand{display:flex;align-items:center;gap:10px;color:var(--tx-l)}
+.ld__top .ld__brand svg{width:22px;height:22px}
+.ld__top .ld__brand b{font:700 15px/.9 var(--f-sans);letter-spacing:var(--ls);text-transform:uppercase}
+.ld__num{align-self:end;display:flex;align-items:flex-start;gap:.06em;font:700 clamp(96px,22vw,320px)/.8 var(--f-sans);letter-spacing:-.04em;font-variant-numeric:tabular-nums;margin-bottom:20px}
+.ld__mask{position:relative;display:block;height:.8em;width:3.4ch;overflow:hidden}
+.ld__v{position:absolute;left:0;bottom:0;line-height:.8;transform:translateY(105%);transition:transform .7s cubic-bezier(.22,1,.36,1)}
+.ld__v.is-on{transform:none}
+.ld__v.is-out{transform:translateY(-105%)}
+.ld__num sup{font:500 var(--t-label)/1 var(--f-mono);letter-spacing:var(--ls);color:rgba(249,244,235,.55);margin-top:.6em}
+.ld__line{position:relative;height:1px;background:rgba(249,244,235,.16);margin-bottom:14px}
 .ld__line i{position:absolute;inset:0;background:var(--tx-l);transform-origin:left;transform:scaleX(0)}
-.ld__row{display:flex;justify-content:space-between;width:240px;margin-top:-12px;color:rgba(249,244,235,.55)}
-.ld__row b{font-weight:500;color:var(--tx-l);font-variant-numeric:tabular-nums}
+.ld__words{position:relative;height:1.8em;overflow:hidden;min-width:12ch;text-align:right}
+.ld__words span{position:absolute;right:0;top:0;transform:translateY(100%);opacity:0;transition:transform .6s var(--e-out),opacity .4s}
+.ld__words span.on{transform:none;opacity:1}
+.ld__words span.was{transform:translateY(-100%);opacity:0}
+.ld>*{transition:opacity .4s cubic-bezier(.4,0,.2,1)}
+.ld.out>*{opacity:0}
 
 /* ---------- intro states: set before first paint so nothing flashes and then jumps ---------- */
 .js [data-split]{visibility:hidden}

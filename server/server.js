@@ -22,7 +22,8 @@ const send = (res, code, body, headers = {}) => {
     'Content-Type': isObj ? 'application/json; charset=utf-8' : 'text/plain; charset=utf-8',
     'Cache-Control': 'no-store', ...headers,
   });
-  res.end(isObj ? JSON.stringify(body) : body);
+  // photos are served as WebP (JPEG originals kept as files); rewrite paths stored in the database
+  res.end(isObj ? JSON.stringify(body).replace(/(\/img\/[\w-]+)\.jpg/g, '$1.webp') : body);
 };
 const fail = (res, code, message, extra = {}) => send(res, code, { error: message, ...extra });
 const sha = (s) => crypto.createHash('sha256').update(s).digest('hex');

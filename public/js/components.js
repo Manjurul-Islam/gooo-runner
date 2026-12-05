@@ -29,7 +29,7 @@
   };
 
   /* run thumbnails: the run photo + two club photos, fixed per run */
-  const POOL = ['/img/c-feet.jpg', '/img/c-laces.jpg', '/img/c-legs.jpg', '/img/c-stairs.jpg', '/img/c-silhouette.jpg', '/img/c-road.jpg', '/img/c-sunrise.jpg', '/img/c-track-top.jpg', '/img/card-run.jpg'];
+  const POOL = ['/img/c-feet.webp', '/img/c-laces.webp', '/img/c-legs.webp', '/img/c-stairs.webp', '/img/c-silhouette.webp', '/img/c-road.webp', '/img/c-sunrise.webp', '/img/c-track-top.webp', '/img/card-run.webp'];
   GR.runImgs = (r) => {
     const rest = POOL.filter((s) => s !== r.image);
     const k = (r.id * 3) % rest.length;

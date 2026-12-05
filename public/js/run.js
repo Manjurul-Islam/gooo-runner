@@ -10,7 +10,17 @@
     GR.tagify(); return;
   }
   const idx = runs.indexOf(r);
-  document.title = `${r.city} · ${GR.runName(r)} · Gooo Runner`;
+  GR.seo({
+    title: `${r.city} ${r.distanceKm} km run, ${GR.fmtDate(r.startsAt, { day: 'numeric', month: 'short', year: 'numeric' })} · Gooo Runner`,
+    desc: `${GR.runName(r)} in ${r.city}: ${r.distanceKm} km from ${r.startPlace}, start ${GR.fmtTime(r.startsAt)}. Free for members. ${r.spotsLeft} bibs left.`,
+    path: `/run?slug=${r.slug}`, image: r.image,
+    ld: { '@context': 'https://schema.org', '@type': 'SportsEvent', name: `${r.city} · ${r.title}`, startDate: r.startsAt, sport: 'Running',
+      eventStatus: 'https://schema.org/EventScheduled', eventAttendanceMode: 'https://schema.org/OfflineEventAttendanceMode',
+      image: new URL(r.image, location.origin).href, description: r.blurb, maximumAttendeeCapacity: r.capacity,
+      location: { '@type': 'Place', name: r.startPlace, address: { '@type': 'PostalAddress', addressLocality: r.city, addressCountry: 'BD' } },
+      organizer: { '@type': 'SportsOrganization', name: 'Gooo Runner', url: location.origin + '/' },
+      offers: { '@type': 'Offer', price: '0', priceCurrency: 'USD', url: location.href, availability: r.spotsLeft > 0 ? 'https://schema.org/InStock' : 'https://schema.org/SoldOut' } },
+  });
   const s = new Date(r.startsAt);
   const at = (min) => new Date(s.getTime() + min * 6e4).toLocaleTimeString('en-GB', { hour: '2-digit', minute: '2-digit', timeZone: GR.TZ });
   const dayShort = GR.fmtDate(r.startsAt, { weekday: 'short', day: '2-digit', month: 'short' });

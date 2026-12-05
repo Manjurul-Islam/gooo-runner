@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+  <url><loc>https://gooo-runner.vercel.app/</loc><changefreq>weekly</changefreq><priority>1.0</priority></url>
+  <url><loc>https://gooo-runner.vercel.app/runs</loc><changefreq>weekly</changefreq><priority>0.9</priority></url>
+  <url><loc>https://gooo-runner.vercel.app/shop</loc><changefreq>weekly</changefreq><priority>0.8</priority></url>
+  <url><loc>https://gooo-runner.vercel.app/about</loc><changefreq>monthly</changefreq><priority>0.6</priority></url>
+  <url><loc>https://gooo-runner.vercel.app/run?slug=dhaka-2026-marathon</loc><changefreq>weekly</changefreq><priority>0.8</priority></url>
+  <url><loc>https://gooo-runner.vercel.app/run?slug=chattogram-sea-beach-10k</loc><changefreq>weekly</changefreq><priority>0.8</priority></url>
+  <url><loc>https://gooo-runner.vercel.app/run?slug=sylhet-tea-trail-21k</loc><changefreq>weekly</changefreq><priority>0.8</priority></url>
+  <url><loc>https://gooo-runner.vercel.app/run?slug=coxs-bazar-shore-5k</loc><changefreq>weekly</changefreq><priority>0.8</priority></url>
+  <url><loc>https://gooo-runner.vercel.app/run?slug=rajshahi-river-run-8k</loc><changefreq>weekly</changefreq><priority>0.8</priority></url>
+  <url><loc>https://gooo-runner.vercel.app/product?slug=pace-racer-01</loc><changefreq>monthly</changefreq><priority>0.6</priority></url>
+  <url><loc>https://gooo-runner.vercel.app/product?slug=tempo-grey</loc><changefreq>monthly</changefreq><priority>0.6</priority></url>
+  <url><loc>https://gooo-runner.vercel.app/product?slug=trail-olive</loc><changefreq>monthly</changefreq><priority>0.6</priority></url>
+  <url><loc>https://gooo-runner.vercel.app/product?slug=night-shadow</loc><changefreq>monthly</changefreq><priority>0.6</priority></url>
+  <url><loc>https://gooo-runner.vercel.app/product?slug=core-tee</loc><changefreq>monthly</changefreq><priority>0.6</priority></url>
+  <url><loc>https://gooo-runner.vercel.app/product?slug=heat-tee</loc><changefreq>monthly</changefreq><priority>0.6</priority></url>
+  <url><loc>https://gooo-runner.vercel.app/product?slug=drift-hoodie</loc><changefreq>monthly</changefreq><priority>0.6</priority></url>
+  <url><loc>https://gooo-runner.vercel.app/product?slug=sun-cap</loc><changefreq>monthly</changefreq><priority>0.6</priority></url>
+  <url><loc>https://gooo-runner.vercel.app/product?slug=shadow-tee</loc><changefreq>monthly</changefreq><priority>0.6</priority></url>
+  <url><loc>https://gooo-runner.vercel.app/product?slug=recovery-kit</loc><changefreq>monthly</changefreq><priority>0.6</priority></url>
+</urlset>

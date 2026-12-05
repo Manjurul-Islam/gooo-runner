@@ -381,10 +381,15 @@
     if (!root.classList.contains('is-loading')) { GR._introDone(); return; }
     const el = document.createElement('div');
     el.className = 'ld'; el.setAttribute('aria-hidden', 'true');
-    el.innerHTML = `<div class="ld__c">${I.mark.replace('<svg', '<svg class="ld__mark"')}<div class="ld__line"><i></i></div><div class="ld__row mono"><span>Gooo Runner</span><b>000</b></div></div>`;
+    const WORDS = ['Dhaka', 'Chattogram', 'Sylhet', "Cox's Bazar", 'Rajshahi'];
+    el.innerHTML = `<div class="ld__top mono"><span class="ld__brand">${I.mark}<b>Gooo Runner</b></span><span>Running club · Bangladesh</span></div>
+      <div class="ld__num"><span class="ld__mask"><span class="ld__v is-on">0</span></span><sup>%</sup></div>
+      <div><div class="ld__line"><i></i></div><div class="ld__bot mono"><span>Loading</span><span class="ld__words">${WORDS.map((w, i) => `<span class="${i ? '' : 'on'}">${w}</span>`).join('')}</span></div></div>`;
     document.body.appendChild(el);
     root.classList.add('ld-ready');
-    const fill = $('.ld__line i', el), num = $('.ld__row b', el);
+    const fill = $('.ld__line i', el), mask = $('.ld__mask', el), words = $$('.ld__words span', el);
+    let wi = 0;
+    const wt = setInterval(() => { const pv = wi; words[pv].className = 'was'; wi = (wi + 1) % words.length; words[wi].className = 'on'; setTimeout(() => { if (words[pv].className === 'was') words[pv].className = ''; }, 650); }, 560);
     const media = $('.hero__bg video') || $('main img');
     const mediaReady = new Promise((res) => {
       if (!media) return res();
@@ -394,26 +399,48 @@
     });
     let ready = false;
     Promise.race([Promise.all([document.fonts.ready, mediaReady]), new Promise((res) => setTimeout(res, 2600))]).then(() => (ready = true));
-    const MIN = 1100, t0 = performance.now(); let p = 0, done = false;
+    const MIN = 1500, t0 = performance.now(); let p = 0, done = false, shown = -1;
+    /* the number advances in uneven steps; each new value slides up out of a mask as the old one leaves */
+    let lastT = 0;
+    const show = (v, force) => {
+      const now = performance.now();
+      if (!force && (v - shown < 6 || now - lastT < 240)) return;
+      if (v === shown) return; shown = v; lastT = now;
+      const old = $('.ld__v.is-on', mask), nu = document.createElement('span');
+      nu.className = 'ld__v'; nu.textContent = v; mask.appendChild(nu);
+      requestAnimationFrame(() => { old.classList.replace('is-on', 'is-out'); nu.classList.add('is-on'); });
+      setTimeout(() => old.remove(), 700);
+    };
     const frame = (t) => {
-      const e = t - t0, cap = ready ? 1 : Math.min(0.85, e / 2600);
-      p += (Math.min(cap, e / MIN) - p) * 0.08;   // eased follow, never a jump
+      const e = t - t0, cap = ready ? 1 : Math.min(0.86, e / 2600);
+      p += (Math.min(cap, e / MIN) - p) * 0.07;   // eased follow, never a jump
       if (ready && e >= MIN && p > 0.995) p = 1;
-      fill.style.transform = `scaleX(${p})`; num.textContent = String(Math.round(p * 100)).padStart(3, '0');
-      if (p < 1) requestAnimationFrame(frame); else finish();
+      fill.style.transform = `scaleX(${p})`; show(Math.round(p * 100), p === 1);
+      if (p < 1) requestAnimationFrame(frame); else setTimeout(finish, 450);
     };
     const finish = () => {
-      if (done) return; done = true;
+      if (done) return; done = true; clearInterval(wt);
       try { sessionStorage.setItem('gr_seen', '1'); } catch { /* ok */ }
       setTimeout(() => {
         el.classList.add('out'); root.classList.remove('is-loading'); GR._introDone(); GR.lenis && GR.lenis.start();
-        setTimeout(() => el.remove(), 1500);
-      }, 200);
+        setTimeout(() => el.remove(), 1300);
+      }, 350);
     };
     GR.lenis && GR.lenis.stop();
     requestAnimationFrame(frame);
-    setTimeout(() => { p = 1; finish(); }, 4500);
+    setTimeout(() => { p = 1; show(100, true); finish(); }, 5000);
   }
+
+  /* ---------- per-item SEO for pages filled by script (run, product) ---------- */
+  GR.seo = ({ title, desc, path: p, image, ld }) => {
+    const set = (sel, attr, val, make) => { let e = $(sel); if (!e && make) { e = make(); document.head.appendChild(e); } if (e) e.setAttribute(attr, val); };
+    const abs = (u) => new URL(u, location.origin).href;
+    if (title) { document.title = title; set('meta[property="og:title"]', 'content', title); set('meta[name="twitter:title"]', 'content', title); }
+    if (desc) { set('meta[name="description"]', 'content', desc); set('meta[property="og:description"]', 'content', desc); set('meta[name="twitter:description"]', 'content', desc); }
+    if (p) { const u = abs(p); set('link[rel="canonical"]', 'href', u, () => Object.assign(document.createElement('link'), { rel: 'canonical' })); set('meta[property="og:url"]', 'content', u); }
+    if (image) { set('meta[property="og:image"]', 'content', abs(image)); set('meta[name="twitter:image"]', 'content', abs(image)); }
+    if (ld) { const sc = document.createElement('script'); sc.type = 'application/ld+json'; sc.textContent = JSON.stringify(ld); document.head.appendChild(sc); }
+  };
 
   /* ---------- bracket labels: wrap the text so it can be centred on the drawn brackets ---------- */
   function tagify(root = document) {

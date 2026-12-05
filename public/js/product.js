@@ -7,7 +7,14 @@
   try { data = await api('/api/products/' + encodeURIComponent(slug || '')); }
   catch { root.innerHTML = `<div class="done" style="grid-column:1/-1;padding:80px 0"><h1 class="d2">Not found</h1><p>We could not find that product.</p>${btn('Back to shop', '/shop')}</div>`; return; }
   const p = data.product;
-  document.title = `${p.name} · Gooo Runner`;
+  GR.seo({
+    title: `${p.name} · ${p.category} · Gooo Runner shop`, desc: `${p.blurb} ${money(p.price)}. Sizes ${p.sizes.join(', ')}. Free shipping over $75.`,
+    path: `/product?slug=${p.slug}`, image: p.image,
+    ld: { '@context': 'https://schema.org', '@type': 'Product', name: p.name, description: p.description || p.blurb, category: p.category,
+      image: [p.image, p.image2].filter(Boolean).map((u) => new URL(u, location.origin).href), sku: p.slug, brand: { '@type': 'Brand', name: 'Gooo Runner' },
+      offers: { '@type': 'Offer', price: (p.price / 100).toFixed(2), priceCurrency: 'USD', url: location.href, itemCondition: 'https://schema.org/NewCondition',
+        availability: p.inStock === false ? 'https://schema.org/OutOfStock' : 'https://schema.org/InStock' } },
+  });
   let size = p.sizes.length === 1 ? p.sizes[0] : null, qty = 1;
   const imgs = [p.image, p.image2].filter(Boolean);
   root.innerHTML = `
