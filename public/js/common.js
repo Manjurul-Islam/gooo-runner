@@ -382,7 +382,7 @@
     const el = document.createElement('div');
     el.className = 'ld'; el.setAttribute('aria-hidden', 'true');
     const WORDS = ['Dhaka', 'Chattogram', 'Sylhet', "Cox's Bazar", 'Rajshahi'];
-    el.innerHTML = `<div class="ld__top mono"><span class="ld__brand">${I.mark}<b>Gooo Runner</b></span><span>Running club · Bangladesh</span></div>
+    el.innerHTML = `<div class="ld__top mono"><span class="ld__brand"><b>Gooo Runner</b></span><span>Running club · Bangladesh</span></div>
       <div class="ld__num"><span class="ld__mask"><span class="ld__v is-on">0</span></span><sup>%</sup></div>
       <div><div class="ld__line"><i></i></div><div class="ld__bot mono"><span>Loading</span><span class="ld__words">${WORDS.map((w, i) => `<span class="${i ? '' : 'on'}">${w}</span>`).join('')}</span></div></div>`;
     document.body.appendChild(el);
@@ -398,13 +398,13 @@
       media.addEventListener(ev, res, { once: true }); media.addEventListener('error', res, { once: true });
     });
     let ready = false;
-    Promise.race([Promise.all([document.fonts.ready, mediaReady]), new Promise((res) => setTimeout(res, 2600))]).then(() => (ready = true));
-    const MIN = 1500, t0 = performance.now(); let p = 0, done = false, shown = -1;
+    Promise.race([Promise.all([document.fonts.ready, mediaReady]), new Promise((res) => setTimeout(res, 3600))]).then(() => (ready = true));
+    const MIN = 2200, t0 = performance.now(); let p = 0, done = false, shown = -1;
     /* the number advances in uneven steps; each new value slides up out of a mask as the old one leaves */
     let lastT = 0;
     const show = (v, force) => {
       const now = performance.now();
-      if (!force && (v - shown < 6 || now - lastT < 240)) return;
+      if (!force && (v - shown < 5 || now - lastT < 320)) return;
       if (v === shown) return; shown = v; lastT = now;
       const old = $('.ld__v.is-on', mask), nu = document.createElement('span');
       nu.className = 'ld__v'; nu.textContent = v; mask.appendChild(nu);
@@ -412,8 +412,8 @@
       setTimeout(() => old.remove(), 700);
     };
     const frame = (t) => {
-      const e = t - t0, cap = ready ? 1 : Math.min(0.86, e / 2600);
-      p += (Math.min(cap, e / MIN) - p) * 0.07;   // eased follow, never a jump
+      const e = t - t0, cap = ready ? 1 : Math.min(0.86, e / 3600);
+      p += (Math.min(cap, e / MIN) - p) * 0.055;   // eased follow, never a jump
       if (ready && e >= MIN && p > 0.985) p = 1;
       fill.style.transform = `scaleX(${p})`; show(Math.round(p * 100), p === 1);
       if (p < 1) requestAnimationFrame(frame); else setTimeout(finish, 150);
@@ -428,7 +428,7 @@
     };
     GR.lenis && GR.lenis.stop();
     requestAnimationFrame(frame);
-    setTimeout(() => { p = 1; show(100, true); finish(); }, 5000);
+    setTimeout(() => { p = 1; show(100, true); finish(); }, 6500);
   }
 
   /* ---------- per-item SEO for pages filled by script (run, product) ---------- */
