@@ -383,11 +383,11 @@
     el.className = 'ld'; el.setAttribute('aria-hidden', 'true');
     const WORDS = ['Dhaka', 'Chattogram', 'Sylhet', "Cox's Bazar", 'Rajshahi'];
     el.innerHTML = `<div class="ld__top mono"><span></span><span>Running club · Bangladesh</span></div>
-      <div class="ld__num"><span class="ld__mask"><span class="ld__v is-on">0<sup>%</sup></span></span></div>
+      <div class="ld__num"><span class="ld__dg ld__dg--h"><i>${[0, 1].map((n) => `<em>${n}</em>`).join('')}</i></span><span class="ld__dg ld__dg--t"><i>${[...Array(10).keys(), 0].map((n) => `<em>${n}</em>`).join('')}</i></span><span class="ld__dg"><i>${[...Array(10).keys(), 0].map((n) => `<em>${n}</em>`).join('')}</i></span><sup>%</sup></div>
       <div><div class="ld__line"><i></i></div><div class="ld__bot mono"><span>Loading</span><span class="ld__words">${WORDS.map((w, i) => `<span class="${i ? '' : 'on'}">${w}</span>`).join('')}</span></div></div>`;
     document.body.appendChild(el);
     root.classList.add('ld-ready');
-    const fill = $('.ld__line i', el), mask = $('.ld__mask', el), words = $$('.ld__words span', el);
+    const fill = $('.ld__line i', el), digs = $$('.ld__dg', el), words = $$('.ld__words span', el);
     let wi = 0;
     const wt = setInterval(() => { const pv = wi; words[pv].className = 'was'; wi = (wi + 1) % words.length; words[wi].className = 'on'; setTimeout(() => { if (words[pv].className === 'was') words[pv].className = ''; }, 650); }, 560);
     const media = $('.hero__bg video') || $('main img');
@@ -400,17 +400,17 @@
     let ready = false;
     Promise.race([Promise.all([document.fonts.ready, mediaReady]), new Promise((res) => setTimeout(res, 3600))]).then(() => (ready = true));
     const MIN = 2200, t0 = performance.now(); let p = 0, done = false, shown = -1;
-    /* the number advances in uneven steps; each new value slides up out of a mask as the old one leaves */
+    /* rolling digits: each column is a strip of numbers moved by transform; leading zeros fold away */
     let lastT = 0;
     const show = (v, force) => {
       const now = performance.now();
-      if (!force && (v - shown < 5 || now - lastT < 320)) return;
-      if (v === shown) return; shown = v; lastT = now;
-      const old = $('.ld__v.is-on', mask), nu = document.createElement('span');
-      nu.className = 'ld__v'; nu.innerHTML = `${v}<sup>%</sup>`; mask.appendChild(nu);
-      mask.style.width = nu.offsetWidth + 'px';   // the % always sits right after the number
-      requestAnimationFrame(() => { old.classList.replace('is-on', 'is-out'); nu.classList.add('is-on'); });
-      setTimeout(() => old.remove(), 700);
+      if (!force && (v === shown || now - lastT < 120)) return;
+      shown = v; lastT = now;
+      const d = v === 100 ? [1, 10, 10] : [0, Math.floor(v / 10), v % 10];   // 100 uses the extra 0 at the end of each strip, so it rolls forward
+      digs.forEach((c, i) => {
+        c.firstElementChild.style.transform = `translateY(${-d[i] * 1.16}em)`;
+        c.classList.toggle('is-off', (i === 0 && v < 100) || (i === 1 && v < 10));
+      });
     };
     const frame = (t) => {
       const e = t - t0, cap = ready ? 1 : Math.min(0.86, e / 3600);
