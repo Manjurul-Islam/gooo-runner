@@ -383,7 +383,7 @@
     el.className = 'ld'; el.setAttribute('aria-hidden', 'true');
     const WORDS = ['Dhaka', 'Chattogram', 'Sylhet', "Cox's Bazar", 'Rajshahi'];
     el.innerHTML = `<div class="ld__top mono"><span></span><span>Running club · Bangladesh</span></div>
-      <div class="ld__num"><span class="ld__mask"><span class="ld__v is-on">0</span></span><sup>%</sup></div>
+      <div class="ld__num"><span class="ld__mask"><span class="ld__v is-on">0<sup>%</sup></span></span></div>
       <div><div class="ld__line"><i></i></div><div class="ld__bot mono"><span>Loading</span><span class="ld__words">${WORDS.map((w, i) => `<span class="${i ? '' : 'on'}">${w}</span>`).join('')}</span></div></div>`;
     document.body.appendChild(el);
     root.classList.add('ld-ready');
@@ -407,7 +407,8 @@
       if (!force && (v - shown < 5 || now - lastT < 320)) return;
       if (v === shown) return; shown = v; lastT = now;
       const old = $('.ld__v.is-on', mask), nu = document.createElement('span');
-      nu.className = 'ld__v'; nu.textContent = v; mask.appendChild(nu);
+      nu.className = 'ld__v'; nu.innerHTML = `${v}<sup>%</sup>`; mask.appendChild(nu);
+      mask.style.width = nu.offsetWidth + 'px';   // the % always sits right after the number
       requestAnimationFrame(() => { old.classList.replace('is-on', 'is-out'); nu.classList.add('is-on'); });
       setTimeout(() => old.remove(), 700);
     };
