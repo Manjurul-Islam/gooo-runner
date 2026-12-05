@@ -414,9 +414,9 @@
     const frame = (t) => {
       const e = t - t0, cap = ready ? 1 : Math.min(0.86, e / 2600);
       p += (Math.min(cap, e / MIN) - p) * 0.07;   // eased follow, never a jump
-      if (ready && e >= MIN && p > 0.995) p = 1;
+      if (ready && e >= MIN && p > 0.985) p = 1;
       fill.style.transform = `scaleX(${p})`; show(Math.round(p * 100), p === 1);
-      if (p < 1) requestAnimationFrame(frame); else setTimeout(finish, 450);
+      if (p < 1) requestAnimationFrame(frame); else setTimeout(finish, 150);
     };
     const finish = () => {
       if (done) return; done = true; clearInterval(wt);

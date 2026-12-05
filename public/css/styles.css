@@ -605,7 +605,7 @@ html.intro-done .hero__h .mask>span{translate:none}
 .snap__stats dt{color:var(--mute)}
 .snap__stats dd{text-transform:none;font-family:var(--f-sans);font-size:var(--t-h4);font-weight:400;letter-spacing:var(--ls);margin-top:4px}
 @media (max-width:1099px){ .snap__l{grid-column:1/-1;padding-bottom:24px} .snap__r{grid-column:1/-1;border-left:0;padding-left:0;border-top:1px solid var(--line)} }
-@media (max-width:767px){ .snap__stats{grid-template-columns:1fr 1fr;row-gap:20px} .snap__stats .btn{grid-column:1/-1} .snap__big{justify-content:flex-start;padding:40px 0 32px} }
+@media (max-width:767px){ .snap__stats{grid-template-columns:1fr 1fr;row-gap:20px} .snap__stats .snap__cta{grid-column:1/-1} .snap__stats .snap__cta .btn{width:100%} .snap__big{justify-content:flex-start;padding:40px 0 32px} }
 
 /* ---------- FOOTER ---------- */
 .ftr{position:relative;background:var(--ink);color:var(--tx-l);padding-top:var(--sec);padding-bottom:var(--mx)}
