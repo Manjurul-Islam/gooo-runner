@@ -79,7 +79,30 @@
       gsap.fromTo(el, { y: () => innerHeight * 0.55 * d }, { y: () => -innerHeight * 0.95 * d, ease: 'none', scrollTrigger: { trigger: field, start: 'top bottom', end: 'bottom top', scrub: true, invalidateOnRefresh: true } });
       gsap.from(el, { opacity: 0, scale: 0.85, duration: 1.2, ease: 'power3.out', scrollTrigger: { trigger: el, start: 'top 98%', once: true } });
     });
-    gsap.from('.field__h span', { yPercent: 40, opacity: 0, duration: 1.2, stagger: 0.1, ease: 'power3.out', scrollTrigger: { trigger: field, start: 'top 55%', once: true } });
+    if (matchMedia('(hover:none)').matches) {
+      field.classList.add('field--mask');
+      const head = $('.field__h', field);
+      const figs = $$('.field__img', imgsBox).map((f) => {
+        const ink = document.createElement('p'); ink.className = 'field__h field__ink'; ink.setAttribute('aria-hidden', 'true');
+        ink.innerHTML = head.innerHTML; f.appendChild(ink); return [f, ink];
+      });
+      let live = false;
+      const sync = () => {
+        if (!live) return;
+        const h = head.getBoundingClientRect();
+        figs.forEach(([f, ink]) => {
+          const r = f.getBoundingClientRect();
+          if (r.bottom < h.top || r.top > h.bottom || r.right < h.left || r.left > h.right) { ink.style.visibility = 'hidden'; return; }
+          ink.style.visibility = ''; ink.style.width = h.width + 'px';
+          ink.style.transform = `translate3d(${h.left - r.left}px,${h.top - r.top}px,0)`;
+          const src = $$('span', head), dst = $$('span', ink);   // copy the reveal state of each line
+          src.forEach((s, i) => { dst[i].style.transform = s.style.transform; dst[i].style.opacity = s.style.opacity; });
+        });
+      };
+      ScrollTrigger.create({ trigger: field, start: 'top bottom', end: 'bottom top', onToggle: (st) => { live = st.isActive; sync(); } });
+      gsap.ticker.add(sync);
+    }
+    gsap.from('.field__t .field__h span', { yPercent: 40, opacity: 0, duration: 1.2, stagger: 0.1, ease: 'power3.out', scrollTrigger: { trigger: field, start: 'top 55%', once: true } });
     gsap.from('.field__p', { y: 24, opacity: 0, duration: 1, ease: 'power3.out', scrollTrigger: { trigger: field, start: 'top 40%', once: true } });
   }
 
