@@ -40,7 +40,7 @@
   --t-lead:clamp(18px,calc(18px + 10 * (100vw - 390px) / 1530),28px);
   --t-body:clamp(15px,calc(15px + 3 * (100vw - 390px) / 1530),18px);
   --t-small:clamp(13px,calc(13px + 3 * (100vw - 390px) / 1530),16px);
-  --t-label:clamp(11px,calc(11px + 2 * (100vw - 390px) / 1530),13px);
+  --t-label:clamp(12px,calc(12px + 1 * (100vw - 390px) / 1530),13px);
   --t-tag:clamp(11px,calc(11px + 2 * (100vw - 390px) / 1530),13px);
   --ls:-.02em;
 
@@ -602,6 +602,7 @@ html.intro-done .hero__h .mask>span{translate:none}
 .snap__big b{font:400 clamp(72px,calc(72px + 72 * (100vw - 390px) / 1530),144px)/.76 var(--f-sans);letter-spacing:var(--ls);font-variant-numeric:tabular-nums}
 .snap__big span{padding-bottom:.2em;color:var(--mute)}
 .snap__stats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr)) auto;column-gap:var(--gut);align-items:center;padding-top:20px}
+.snap__stats>dl{display:contents}
 .snap__stats dt{color:var(--mute)}
 .snap__stats dd{text-transform:none;font-family:var(--f-sans);font-size:var(--t-h4);font-weight:400;letter-spacing:var(--ls);margin-top:4px}
 @media (max-width:1099px){ .snap__l{grid-column:1/-1;padding-bottom:24px} .snap__r{grid-column:1/-1;border-left:0;padding-left:0;border-top:1px solid var(--line)} }
