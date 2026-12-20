@@ -8,7 +8,7 @@
   const esc = (s) => String(s ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
   const money = (c) => '$' + (c / 100).toLocaleString('en-US', { minimumFractionDigits: c % 100 ? 2 : 0, maximumFractionDigits: 2 });
   const FREE_OVER = 7500, SHIP = 600;
-  const TZ = 'Asia/Dhaka';
+  const TZ = 'America/Los_Angeles';
 
   const I = {
     arrow: '<svg class="ic" viewBox="0 0 14 14" fill="none" aria-hidden="true"><path d="M3 11 11 3M5 3h6v6" stroke="currentColor" stroke-width="1.5"/></svg>',
@@ -156,7 +156,7 @@
     </div></header>
     <div class="mnu" id="mnu" role="dialog" aria-modal="true" aria-label="Menu">
       <ul>${[['Home', '/'], ...LINKS, ['Account', '/account']].map(([t, h]) => `<li><a href="${h}">${t}</a></li>`).join('')}</ul>
-      <div class="mnu__foot mono"><span data-next-menu>Next run</span><span><i class="dot" aria-hidden="true"></i>Dhaka <span data-clock>--:--</span></span></div>
+      <div class="mnu__foot mono"><span data-next-menu>Next run</span><span><i class="dot" aria-hidden="true"></i>San Francisco <span data-clock>--:--</span></span></div>
     </div>
     <div class="scrim" id="scrim"></div>
     <aside class="drawer" id="drawer" role="dialog" aria-modal="true" aria-labelledby="drawerT">
@@ -192,14 +192,14 @@
           </div>
           <div class="ftr__cols">
             <div><p class="label tag">Club</p><ul><li><a href="/about">About</a></li><li><a href="/runs">Calendar</a></li><li><a href="/account">Membership</a></li></ul>
-              <address class="small">Hatirjheel Lake, Gate 2<br>Dhaka, Bangladesh</address></div>
+              <address class="small">Marina Green, Marina Blvd<br>San Francisco, CA 94123</address></div>
             <div><p class="label tag">Shop</p><ul><li><a href="/shop">All kit</a></li><li><a href="/shop?cat=Shoes">Shoes</a></li><li><a href="/shop?cat=Apparel">Apparel</a></li><li><a href="/shop?cat=Accessories">Accessories</a></li></ul></div>
             <div><p class="label tag">Follow</p><ul><li><a href="https://www.instagram.com" target="_blank" rel="noopener">Instagram</a></li><li><a href="https://www.strava.com" target="_blank" rel="noopener">Strava</a></li><li><a href="/account">Account</a></li></ul></div>
           </div>
         </div>
         <div class="ftr__legal mono">
           <span>© ${new Date().getFullYear()} Gooo Runner · Photos <a href="https://www.pexels.com" target="_blank" rel="noopener">Pexels</a></span>
-          <span><i class="dot" aria-hidden="true"></i>Dhaka <span data-clock>--:--:--</span></span>
+          <span><i class="dot" aria-hidden="true"></i>San Francisco <span data-clock>--:--:--</span></span>
           <span><a href="#top" data-top class="totop" aria-label="Back to top"><svg viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M8 13V3M3.5 7.5 8 3l4.5 4.5" stroke="currentColor" stroke-width="1.4"/></svg></a></span>
         </div>
       </div>`;
@@ -381,8 +381,8 @@
     if (!root.classList.contains('is-loading')) { GR._introDone(); return; }
     const el = document.createElement('div');
     el.className = 'ld'; el.setAttribute('aria-hidden', 'true');
-    const WORDS = ['Dhaka', 'Chattogram', 'Sylhet', "Cox's Bazar", 'Rajshahi'];
-    el.innerHTML = `<div class="ld__top mono"><span></span><span>Running club · Bangladesh</span></div>
+    const WORDS = ['San Francisco', 'Santa Monica', 'Santa Cruz', 'San Diego', 'Sacramento'];
+    el.innerHTML = `<div class="ld__top mono"><span></span><span>Running club · California</span></div>
       <div class="ld__num"><span class="ld__dg ld__dg--h is-off"><i>${[0, 1].map((n) => `<em>${n}</em>`).join('')}</i></span><span class="ld__dg ld__dg--t is-off"><i>${[...Array(10).keys(), 0].map((n) => `<em>${n}</em>`).join('')}</i></span><span class="ld__dg"><i>${[...Array(10).keys(), 0].map((n) => `<em>${n}</em>`).join('')}</i></span><sup>%</sup></div>
       <div><div class="ld__line"><i></i></div><div class="ld__bot mono"><span>Loading</span><span class="ld__words">${WORDS.map((w, i) => `<span class="${i ? '' : 'on'}">${w}</span>`).join('')}</span></div></div>`;
     document.body.appendChild(el);

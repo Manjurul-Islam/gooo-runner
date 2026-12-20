@@ -17,7 +17,7 @@
     ld: { '@context': 'https://schema.org', '@type': 'SportsEvent', name: `${r.city} · ${r.title}`, startDate: r.startsAt, sport: 'Running',
       eventStatus: 'https://schema.org/EventScheduled', eventAttendanceMode: 'https://schema.org/OfflineEventAttendanceMode',
       image: new URL(r.image, location.origin).href, description: r.blurb, maximumAttendeeCapacity: r.capacity,
-      location: { '@type': 'Place', name: r.startPlace, address: { '@type': 'PostalAddress', addressLocality: r.city, addressCountry: 'BD' } },
+      location: { '@type': 'Place', name: r.startPlace, address: { '@type': 'PostalAddress', addressLocality: r.city, addressRegion: 'CA', addressCountry: 'US' } },
       organizer: { '@type': 'SportsOrganization', name: 'Gooo Runner', url: location.origin + '/' },
       offers: { '@type': 'Offer', price: '0', priceCurrency: 'USD', url: location.href, availability: r.spotsLeft > 0 ? 'https://schema.org/InStock' : 'https://schema.org/SoldOut' } },
   });

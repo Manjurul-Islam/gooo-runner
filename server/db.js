@@ -109,7 +109,7 @@ const products = [
     'Cushioned, stable, quietly fast. Tempo Grey is the shoe you reach for on every ordinary morning that turns into a personal best.',
     'p-tempo-grey.webp', 'c-laces.webp', SHOE, null, [['Drop', '8 mm'], ['Weight', '248 g'], ['Use', 'Road / Daily']]],
   ['trail-olive', 'Trail Olive', 'Shoes', 12600, 'Grip and calm for wet, uneven ground.',
-    'A lugged outsole and a protective toe cap for the Sylhet tea-trail kind of morning. Dries fast, grips harder.',
+    'A lugged outsole and a protective toe cap for the Santa Cruz redwood-trail kind of morning. Dries fast, grips harder.',
     'p-trail-olive.webp', 'c-legs.webp', SHOE, null, [['Drop', '6 mm'], ['Weight', '276 g'], ['Use', 'Trail']]],
   ['night-shadow', 'Night Shadow', 'Shoes', 9800, 'Low-profile lifestyle runner, all black.',
     'The post-run shoe. Featherweight and clean, it goes from the finish line to the street without changing a thing.',
@@ -135,16 +135,16 @@ const products = [
 ];
 
 const runs = [
-  ['dhaka-2026-marathon', 'Dhaka', '2026 Marathon 4 K.M', '2026-12-13T06:00:00+06:00', 4, 'Hatirjheel Lake, Gate 2', '6:00 / km', 800,
-    'card-run.webp', 'Our season opener. A flat, fast loop around the lake with a thousand strangers who all leave as friends.'],
-  ['chattogram-sea-beach-10k', 'Chattogram', 'Sea Beach Sunrise 10 K', '2027-01-17T05:45:00+06:00', 10, 'Patenga Sea Beach', '5:45 / km', 500,
-    'c-sunrise.webp', 'Salt air, first light and a long straight horizon. Ten kilometres with the Bay of Bengal beside you.'],
-  ['sylhet-tea-trail-21k', 'Sylhet', 'Tea Trail Half 21 K', '2027-02-07T06:30:00+06:00', 21, 'Malnicherra Tea Estate', '6:30 / km', 300,
-    'c-silhouette.webp', 'Rolling green hills, mist and a slow climb. Our hardest, most beautiful route.'],
-  ['coxs-bazar-shore-5k', "Cox's Bazar", 'Shoreline 5 K', '2027-03-06T06:00:00+06:00', 5, 'Laboni Point', '5:30 / km', 600,
-    'c-road.webp', 'The longest beach in the world, barefoot warm-up optional. A relaxed five with a swim to follow.'],
-  ['rajshahi-river-run-8k', 'Rajshahi', 'Padma River Run 8 K', '2027-03-27T05:50:00+06:00', 8, 'Padma Garden', '5:50 / km', 400,
-    'c-track-top.webp', 'Along the Padma at dawn. Wide embankment, big sky and a mango-lassi finish line.'],
+  ['san-francisco-crissy-field-4k', 'San Francisco', 'Crissy Field 4 K', '2026-12-13T07:30:00-08:00', 4, 'Marina Green', '6:00 / km', 800,
+    'card-run.webp', 'Our season opener. A flat, fast out-and-back along Crissy Field with the Golden Gate Bridge ahead of you.'],
+  ['santa-monica-beach-10k', 'Santa Monica', 'Beach Path 10 K', '2027-01-17T07:00:00-08:00', 10, 'Santa Monica Pier', '5:45 / km', 500,
+    'c-sunrise.webp', 'Salt air and a long flat path. Ten kilometres down the beach to Venice and back, with the Pacific beside you.'],
+  ['santa-cruz-redwood-half-21k', 'Santa Cruz', 'Redwood Half 21 K', '2027-02-07T07:30:00-08:00', 21, 'Henry Cowell Redwoods State Park', '6:30 / km', 300,
+    'c-silhouette.webp', 'Redwood shade, the San Lorenzo River and a long climb. Our hardest, most beautiful route.'],
+  ['san-diego-mission-beach-5k', 'San Diego', 'Mission Beach 5 K', '2027-03-06T07:00:00-08:00', 5, 'Belmont Park, Mission Beach', '5:30 / km', 600,
+    'c-road.webp', 'A flat boardwalk beside the ocean, barefoot warm-up optional. A relaxed five with coffee on the sand to follow.'],
+  ['sacramento-american-river-8k', 'Sacramento', 'American River 8 K', '2027-03-27T07:00:00-07:00', 8, 'Discovery Park', '5:50 / km', 400,
+    'c-track-top.webp', 'From mile zero of the American River Parkway. Flat paved trail, big valley oaks and pancakes at the finish.'],
 ];
 
 if (db.prepare('SELECT COUNT(*) c FROM products').get().c === 0) {
@@ -155,6 +155,14 @@ if (db.prepare('SELECT COUNT(*) c FROM products').get().c === 0) {
 if (db.prepare('SELECT COUNT(*) c FROM runs').get().c === 0) {
   const ins = db.prepare(`INSERT INTO runs(slug,city,title,starts_at,distance_km,start_place,pace,capacity,image,blurb) VALUES(?,?,?,?,?,?,?,?,?,?)`);
   tx(() => runs.forEach(r => ins.run(r[0], r[1], r[2], r[3], r[4], r[5], r[6], r[7], '/img/' + r[8], r[9])));
+}
+
+/* keep existing databases in step with the seed (ids are stable; registrations stay attached) */
+{
+  const up = db.prepare(`UPDATE runs SET slug=?,city=?,title=?,starts_at=?,distance_km=?,start_place=?,pace=?,image=?,blurb=? WHERE id=? AND slug<>?`);
+  runs.forEach((r, i) => up.run(r[0], r[1], r[2], r[3], r[4], r[5], r[6], '/img/' + r[8], r[9], i + 1, r[0]));
+  const pu = db.prepare('UPDATE products SET description=? WHERE slug=? AND description<>?');
+  products.forEach((p) => pu.run(p[5], p[0], p[5]));
 }
 
 module.exports = { db, tx };
